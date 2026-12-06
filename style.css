@@ -299,10 +299,10 @@ ul.plain {
 /* Entries */
 .entry { 
   display: grid; 
-  grid-template-columns: 1fr auto auto; 
-  align-items: center; 
-  gap: 4px 10px; 
-  padding: 10px 0; 
+  grid-template-columns: 1fr auto auto auto;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 6px 0;
   border-top: 1px solid #dbe3e8; 
 }
 
@@ -329,16 +329,98 @@ ul.plain {
   color: #15803d; 
 }
 
-.entry button { 
-  width: 32px; 
-  height: 32px; 
-  padding: 0; 
-  color: #566774; 
-  font-size: 1.1rem; 
-  line-height: 1; 
+.entry .amt {
+  margin-right: 4px;
 }
 
-.entry button:hover { 
-  color: #b42318; 
-  border-color: #b42318; 
+.entry button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #566774;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.entry .del:hover {
+  color: #b42318;
+  border-color: #b42318;
+}
+
+.entry .edit:hover {
+  color: #0f766e;
+  border-color: #0f766e;
+}
+
+.entry.editing {
+  background: #eef8f6;
+  border-radius: 8px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+/* The `hidden` attribute must win over display rules like label { display: flex } */
+[hidden] {
+  display: none !important;
+}
+
+/* Month navigation */
+.month-nav {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.month-nav button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* Visible keyboard focus on the Expense / Income toggle (its radios are invisible) */
+.seg label:focus-within {
+  outline: 2px solid #0f766e;
+  outline-offset: -2px;
+}
+
+/* Form buttons */
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.form-actions .primary {
+  flex: 1;
+}
+
+/* Undo toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 32px);
+  padding: 8px 8px 8px 16px;
+  border-radius: 10px;
+  background: #14202b;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(20, 32, 43, 0.25);
+}
+
+.toast span {
+  overflow-wrap: anywhere;
+}
+
+.toast button {
+  min-height: 40px;
+  background: transparent;
+  border-color: #3b4a57;
+  color: #7fe0d4;
+  font-weight: 600;
 }
