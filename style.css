@@ -1,3 +1,4 @@
+/* Lecture 2: CSS universal selector and box model for consistent sizing. */
 * { 
   box-sizing: border-box; 
 }
@@ -58,6 +59,7 @@ input, select, button {
   font: inherit; 
 }
 
+/* Lecture 2: CSS attribute selectors and styling for form input fields. */
 input[type="text"], input[type="number"], input[type="date"], input[type="month"], select {
   padding: 9px 10px;
   border: 1px solid #dbe3e8;
@@ -106,6 +108,7 @@ button.primary {
 }
 
 /* Dashboard */
+/* Lecture 2: CSS Grid and class selectors for styling the dashboard cards. */
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .tile { background: #ffffff; border: 1px solid #dbe3e8; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; min-width: 0; }
 .tile.balance { grid-column: 1 / -1; }
@@ -115,6 +118,7 @@ button.primary {
 .neg { color: #b42318; }
 
 /* Layout */
+/* Lecture 2: CSS Grid and Flexbox for organizing the main page layout. */
 .main { 
   display: grid; 
   grid-template-columns: 1fr; 
@@ -162,6 +166,7 @@ ul.plain {
   padding: 0; 
 }
 
+/* Lecture 2: CSS media queries for responsive layouts on different screen sizes. */
 @media (min-width: 640px) {
   .stats { 
   grid-template-columns: 1.3fr 1fr 1fr;
@@ -219,6 +224,7 @@ ul.plain {
   flex: 1; 
 }
 
+/* Lecture 2: CSS styling for the monthly budget progress bar. */
 .meter { 
   height: 12px; 
   background: #e3eaee; 
@@ -261,6 +267,7 @@ ul.plain {
 .summary-item { 
   padding: 8px 0; 
 }
+/* Lecture 2: CSS Flexbox for aligning spending categories and amounts. */
 .summary-row { 
   display: flex; 
   justify-content: space-between; 
@@ -297,6 +304,7 @@ ul.plain {
 }
 
 /* Entries */
+/* Lecture 2: CSS Grid for organizing transaction entries. */
 .entry { 
   display: grid; 
   grid-template-columns: 1fr auto auto auto;
@@ -342,6 +350,7 @@ ul.plain {
   line-height: 1;
 }
 
+/* Lecture 2: CSS hover pseudo-classes for interactive buttons. */
 .entry .del:hover {
   color: #b42318;
   border-color: #b42318;
@@ -396,6 +405,7 @@ ul.plain {
 }
 
 /* Undo toast */
+/* Lecture 2: CSS fixed positioning and Flexbox for the undo notification. */
 .toast {
   position: fixed;
   left: 50%;

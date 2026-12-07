@@ -1,8 +1,10 @@
+// JavaScript variables and arrays for defining expense categories and application settings.
 var CATEGORIES = ['Rent', 'Groceries', 'Transportation', 'Entertainment', 'Books & school', 'Other'];
 var STORAGE_KEY = 'budgetwise';
 var UNDO_MS = 6000;
 var MAX_CENTS = 99999999999; // just under $1 billion
 
+// JavaScript DOM manipulation using getElementById to access HTML elements.
 var $ = function (id) { return document.getElementById(id); };
 // All amounts are stored as whole cents, so totals never drift.
 var money = function (cents) {
@@ -10,11 +12,13 @@ var money = function (cents) {
 };
 var pad = function (n) { return String(n).padStart(2, '0'); };
 
+// JavaScript Date object and functions for formatting the current date.
 function todayString() {
   var d = new Date();
   return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 }
 
+// JavaScript functions and conditionals for validating transaction dates.
 function validDate(s) {
   if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
   var p = s.split('-');
@@ -23,6 +27,7 @@ function validDate(s) {
 }
 
 
+// JavaScript functions, arrays, and objects for creating sample income and expense transactions.
 function exampleData() {
   var today = new Date();
   var ym = todayString().slice(0, 7);
@@ -54,6 +59,7 @@ function exampleData() {
 
 // Turns one saved entry into a safe, current-format entry, or null if it is unusable.
 // Also upgrades the old format (dollar "amount") to whole cents.
+// JavaScript functions and conditionals for validating and cleaning saved transaction data.
 function cleanEntry(e, i) {
   if (!e || typeof e !== 'object') return null;
   if (e.type !== 'income' && e.type !== 'expense') return null;
@@ -78,6 +84,7 @@ function cleanEntry(e, i) {
   };
 }
 
+// JavaScript localStorage and JSON for loading previously saved budget and transaction data.
 function loadData() {
   try {
     var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -93,6 +100,7 @@ function loadData() {
   return exampleData();
 }
 
+// JavaScript localStorage and JSON for saving transaction and budget data.
 function saveData() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
 }
@@ -103,14 +111,18 @@ var editingId = null;
 var undoEntry = null;
 var undoTimer = null;
 
+// Lecture 3: JavaScript array methods for determining the next transaction order.
 function nextCreated() {
   return data.entries.reduce(function (max, e) { return Math.max(max, e.created); }, Date.now() - 1) + 1;
 }
 
+// Lecture 3: JavaScript arrays and functions for filtering transactions by the selected month.
 function entriesThisMonth() {
   return data.entries.filter(function (e) { return e.date.slice(0, 7) === month; });
 }
 
+
+// Lecture 3: JavaScript loops, conditionals, and DOM manipulation for calculating and displaying income, expenses, and balance.
 
 function render() {
   var entries = entriesThisMonth();
@@ -143,6 +155,7 @@ function syncBudgetInput() {
   $('budgetInput').value = data.budgetCents ? String(data.budgetCents / 100) : '';
 }
 
+// Lecture 3: JavaScript DOM manipulation for updating the budget progress bar and spending status.
 function renderBudget(expenses) {
   var limit = data.budgetCents;
   var percent = limit > 0 ? Math.round(expenses / limit * 100) : 0;
@@ -178,6 +191,7 @@ function renderBudget(expenses) {
   }
 }
 
+// Lecture 3: JavaScript array methods and DOM manipulation for displaying spending summaries.
 function renderSummary(byCategory, expenses) {
   var list = $('summary');
   list.textContent = '';
@@ -203,6 +217,7 @@ function renderSummary(byCategory, expenses) {
     : 'Add an expense to see your breakdown.';
 }
 
+// Lecture 3: JavaScript array sorting and DOM manipulation for displaying transactions.
 function renderList(entries) {
   var list = $('list');
   list.textContent = '';
@@ -262,6 +277,7 @@ function hideToast() {
   undoEntry = null;
 }
 
+// Lecture 3: JavaScript functions and array filtering for deleting transactions.
 function deleteEntry(id) {
   var entry = data.entries.filter(function (x) { return x.id === id; })[0];
   if (!entry) return;
@@ -303,6 +319,7 @@ function resetForm() {
   $('cancelEdit').hidden = true;
 }
 
+// Lecture 3: JavaScript functions and DOM manipulation for editing existing transactions.
 function startEdit(id) {
   var e = data.entries.filter(function (x) { return x.id === id; })[0];
   if (!e) return;
@@ -333,6 +350,7 @@ function shiftMonth(delta) {
   render();
 }
 
+// Lecture 3: JavaScript arrays and DOM manipulation for creating category options.
 CATEGORIES.forEach(function (name) {
   var option = document.createElement('option');
   option.value = option.textContent = name;
@@ -343,6 +361,7 @@ $('month').value = month;
 $('date').value = todayString();
 syncBudgetInput();
 
+// Lecture 3: JavaScript event listeners for month selection and navigation.
 $('month').addEventListener('change', function (e) {
   if (e.target.value) { month = e.target.value; render(); }
 });
@@ -361,6 +380,7 @@ $('cancelEdit').addEventListener('click', function () {
   render();
 });
 
+// Lecture 3: JavaScript form submission, input validation, and conditional statements.
 $('form').addEventListener('submit', function (e) {
   e.preventDefault();
   var type = currentType();
@@ -406,6 +426,7 @@ $('form').addEventListener('submit', function (e) {
   $('amount').focus();
 });
 
+// Lecture 3: JavaScript click events and DOM interaction for saving the monthly budget.
 $('saveBudget').addEventListener('click', function () {
   var value = parseFloat($('budgetInput').value);
   var cents = Math.round(value * 100);
@@ -419,6 +440,7 @@ $('budgetInput').addEventListener('keydown', function (e) {
   if (e.key === 'Enter') { e.preventDefault(); $('saveBudget').click(); }
 });
 
+// Lecture 3: JavaScript click events and arrays for removing example transactions.
 $('clearExamples').addEventListener('click', function () {
   data.entries = data.entries.filter(function (e) { return !e.example; });
   saveData();

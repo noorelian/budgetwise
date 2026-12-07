@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BudgetWise</title>
+  <!-- Lecture 2: Linking an external CSS stylesheet to style the webpage. -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,6 +29,7 @@
       <button type="button" id="clearExamples">Clear examples</button>
     </div>
 
+    <!-- Lectures 1 and 2: Nested HTML elements and CSS classes for displaying balance, income and expenses. -->
     <section class="stats">
       <div class="tile balance"><span class="label">Remaining balance</span><strong id="balance">$0.00</strong></div>
       <div class="tile"><span class="label">Income</span><strong id="income">$0.00</strong></div>
@@ -37,6 +39,7 @@
     <div class="main">
       <div class="col">
 
+        <!-- Lecture 1: HTML forms, radio buttons and input fields for collecting income and expense details. -->
         <section class="panel" id="formPanel">
           <h2 id="formTitle">Add income or expense</h2>
           <form id="form" novalidate>
@@ -66,6 +69,7 @@
           </form>
         </section>
 
+        <!-- Lecture 1: HTML inputs and buttons for setting a monthly spending limit. -->
         <section class="panel">
           <h2>Monthly budget</h2>
           <div class="budget-row">
@@ -84,12 +88,14 @@
 
       <div class="col">
 
+        <!-- Lecture 3: DOM manipulation to display the spending breakdown by category. -->
         <section class="panel">
           <h2>Where your money went</h2>
           <ul class="plain" id="summary"></ul>
           <p class="muted" id="sumNote"></p>
         </section>
 
+  <!-- Lecture 3: DOM manipulation to dynamically display transaction entries. -->      
         <section class="panel">
           <h2>Entries</h2>
           <ul class="plain" id="list"></ul>
@@ -100,11 +106,13 @@
 
   </div>
 
+  <!-- Lecture 1: HTML buttons and attributes for the undo notification. -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden>
     <span id="toastText"></span>
     <button type="button" id="undoBtn">Undo</button>
   </div>
 
+  <!-- Lecture 3: Linking external JavaScript to HTML for app functionality. -->
   <script src="script.js"></script>
 </body>
 </html>
